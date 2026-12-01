@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0b2a4a"/>
+  <rect y="394" width="800" height="140" fill="#081d34"/>
+  <circle cx="400" cy="200" r="150" fill="#12406e"/>
+  <!-- car -->
+  <path d="M170 300 L215 230 Q225 215 245 215 L555 215 Q575 215 585 230 L630 300 Z" fill="#f2b705"/>
+  <path d="M250 232 L550 232 L590 292 L210 292 Z" fill="#0b2a4a" opacity="0.35"/>
+  <rect x="150" y="290" width="500" height="60" rx="22" fill="#f2b705"/>
+  <circle cx="245" cy="352" r="38" fill="#111"/><circle cx="245" cy="352" r="16" fill="#ccc"/>
+  <circle cx="555" cy="352" r="38" fill="#111"/><circle cx="555" cy="352" r="16" fill="#ccc"/>
+  <!-- bolt -->
+  <path d="M410 120 L350 215 L395 215 L380 290 L450 190 L405 190 Z" fill="#fff"/>
+  <text x="400" y="460" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="#fff" text-anchor="middle">GM (myChevrolet / OnStar)</text>
+  <text x="400" y="500" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2b705" text-anchor="middle">Gladys Assistant</text>
+</svg>

@@ -3,79 +3,99 @@
   "type": "device",
   "name": "GM (myChevrolet / OnStar)",
   "description": {
-    "en": "Bolt, Equinox EV…",
-    "fr": "Intégration GM (myChevrolet / OnStar) pour Gladys Assistant.",
-    "de": "GM (myChevrolet / OnStar)-Integration für Gladys Assistant.",
-    "es": "Integración de GM (myChevrolet / OnStar) para Gladys Assistant."
+    "en": "Chevrolet Bolt, Equinox EV: battery, charging, doors and remote start",
+    "fr": "Chevrolet Bolt, Equinox EV : batterie, recharge, portes et démarrage à distance",
+    "de": "Chevrolet Bolt, Equinox EV: Akku, Laden, Türen und Fernstart",
+    "es": "Chevrolet Bolt, Equinox EV: batería, carga, puertas y arranque remoto"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-gm-mychevrolet-onstar:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-gm-mychevrolet-onstar/main/cover.png",
   "categories": ["vehicles"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Cloud access to your GM account (myChevrolet / OnStar). Paste a valid access token, then use the test button.",
+        "fr": "Accès cloud à votre compte GM (myChevrolet / OnStar). Collez un jeton d'accès valide, puis utilisez le bouton de test.",
+        "de": "Cloud-Zugriff auf Ihr GM-Konto (myChevrolet / OnStar). Fügen Sie ein gültiges Zugriffstoken ein und nutzen Sie die Testschaltfläche.",
+        "es": "Acceso en la nube a su cuenta GM (myChevrolet / OnStar). Pegue un token de acceso válido y use el botón de prueba."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.mychevrolet.com",
+          "label": {
+            "en": "myChevrolet",
+            "fr": "myChevrolet",
+            "de": "myChevrolet",
+            "es": "myChevrolet"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "access_token",
+      "type": "secret",
+      "label": {
+        "en": "Access token",
+        "fr": "Jeton d'accès",
+        "de": "Zugriffstoken",
+        "es": "Token de acceso"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Bearer token of your GM account. It expires: paste a new one when the connection is refused.",
+        "fr": "Jeton (bearer) de votre compte GM. Il expire : collez-en un nouveau quand la connexion est refusée.",
+        "de": "Bearer-Token Ihres GM-Kontos. Er läuft ab: fügen Sie einen neuen ein, wenn die Verbindung abgelehnt wird.",
+        "es": "Token (bearer) de su cuenta GM. Caduca: pegue uno nuevo cuando se rechace la conexión."
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "onstar_pin",
+      "type": "secret",
+      "label": {
+        "en": "OnStar PIN",
+        "fr": "Code PIN OnStar",
+        "de": "OnStar-PIN",
+        "es": "PIN de OnStar"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Needed to lock, unlock and remote start. Leave empty for read-only use.",
+        "fr": "Nécessaire pour verrouiller, déverrouiller et démarrer à distance. Vide = lecture seule.",
+        "de": "Nötig zum Ver-/Entriegeln und für den Fernstart. Leer lassen für reinen Lesezugriff.",
+        "es": "Necesario para cerrar, abrir y arrancar a distancia. Vacío = solo lectura."
+      },
+      "placeholder": {
+        "en": "4 digits",
+        "fr": "4 chiffres",
+        "de": "4 Ziffern",
+        "es": "4 dígitos"
+      },
+      "required": false
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often a vehicle is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture d'un véhicule, en secondes (une minute minimum).",
+        "de": "Wie oft ein Fahrzeug gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de un vehículo, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +105,432 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "charging_changed",
+      "label": {
+        "en": "Charging started or stopped",
+        "fr": "Recharge démarrée ou arrêtée",
+        "de": "Laden gestartet oder beendet",
+        "es": "Carga iniciada o detenida"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The vehicle started or stopped charging.",
+        "fr": "Le véhicule a commencé ou arrêté de charger.",
+        "de": "Das Fahrzeug hat das Laden gestartet oder beendet.",
+        "es": "El vehículo ha empezado o detenido la carga."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "vehicle",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          }
         },
         {
-          "key": "target",
+          "key": "state",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Change",
+            "fr": "Changement",
+            "de": "Änderung",
+            "es": "Cambio"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "started",
+              "label": {
+                "en": "Started",
+                "fr": "Démarrée",
+                "de": "Gestartet",
+                "es": "Iniciada"
+              }
+            },
+            {
+              "value": "stopped",
+              "label": {
+                "en": "Stopped",
+                "fr": "Arrêtée",
+                "de": "Beendet",
+                "es": "Detenida"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Change (started / stopped)",
+            "fr": "Changement (started / stopped)",
+            "de": "Änderung (started / stopped)",
+            "es": "Cambio (started / stopped)"
+          }
+        },
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "low_battery",
+      "label": {
+        "en": "Battery low (20% or less)",
+        "fr": "Batterie faible (20 % ou moins)",
+        "de": "Akku niedrig (20 % oder weniger)",
+        "es": "Batería baja (20 % o menos)"
+      },
+      "description": {
+        "en": "The battery just dropped to 20% or below.",
+        "fr": "La batterie vient de passer à 20 % ou moins.",
+        "de": "Der Akku ist auf 20 % oder weniger gefallen.",
+        "es": "La batería acaba de bajar al 20 % o menos."
+      },
+      "fields": [
+        {
+          "key": "vehicle",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_vehicle",
+      "label": {
+        "en": "Refresh a vehicle",
+        "fr": "Rafraîchir un véhicule",
+        "de": "Fahrzeug aktualisieren",
+        "es": "Actualizar un vehículo"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the current state of the vehicle now.",
+        "fr": "Lit l'état actuel du véhicule maintenant.",
+        "de": "Liest jetzt den aktuellen Fahrzeugstatus.",
+        "es": "Lee ahora el estado actual del vehículo."
+      },
+      "timeout_seconds": 60,
       "fields": [
         {
-          "key": "device",
+          "key": "vehicle",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "success",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Command succeeded",
+            "fr": "Commande réussie",
+            "de": "Befehl erfolgreich",
+            "es": "Comando correcto"
+          }
+        },
+        {
+          "key": "battery_level",
+          "type": "number",
+          "label": {
+            "en": "Battery level (%)",
+            "fr": "Niveau de batterie (%)",
+            "de": "Akkustand (%)",
+            "es": "Nivel de batería (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "lock_doors",
+      "label": {
+        "en": "Lock the doors",
+        "fr": "Verrouiller les portes",
+        "de": "Türen verriegeln",
+        "es": "Cerrar las puertas"
+      },
+      "description": {
+        "en": "Lock the vehicle doors (needs the OnStar PIN).",
+        "fr": "Verrouille les portes du véhicule (PIN OnStar requis).",
+        "de": "Verriegelt die Fahrzeugtüren (OnStar-PIN nötig).",
+        "es": "Cierra las puertas del vehículo (requiere PIN de OnStar)."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "vehicle",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "success",
+          "type": "boolean",
+          "label": {
+            "en": "Command succeeded",
+            "fr": "Commande réussie",
+            "de": "Befehl erfolgreich",
+            "es": "Comando correcto"
+          }
+        }
+      ]
+    },
+    {
+      "key": "unlock_doors",
+      "label": {
+        "en": "Unlock the doors",
+        "fr": "Déverrouiller les portes",
+        "de": "Türen entriegeln",
+        "es": "Abrir las puertas"
+      },
+      "description": {
+        "en": "Unlock the vehicle doors (needs the OnStar PIN).",
+        "fr": "Déverrouille les portes du véhicule (PIN OnStar requis).",
+        "de": "Entriegelt die Fahrzeugtüren (OnStar-PIN nötig).",
+        "es": "Abre las puertas del vehículo (requiere PIN de OnStar)."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "vehicle",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "success",
+          "type": "boolean",
+          "label": {
+            "en": "Command succeeded",
+            "fr": "Commande réussie",
+            "de": "Befehl erfolgreich",
+            "es": "Comando correcto"
+          }
+        }
+      ]
+    },
+    {
+      "key": "start_climate",
+      "label": {
+        "en": "Remote start",
+        "fr": "Démarrage à distance",
+        "de": "Fernstart",
+        "es": "Arranque remoto"
+      },
+      "description": {
+        "en": "Remote start to precondition the cabin (needs the PIN).",
+        "fr": "Démarre à distance pour préchauffer l'habitacle (PIN requis).",
+        "de": "Fernstart zum Vorkonditionieren der Kabine (PIN nötig).",
+        "es": "Arranque remoto para climatizar el habitáculo (requiere PIN)."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "vehicle",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "success",
+          "type": "boolean",
+          "label": {
+            "en": "Command succeeded",
+            "fr": "Commande réussie",
+            "de": "Befehl erfolgreich",
+            "es": "Comando correcto"
+          }
+        }
+      ]
+    },
+    {
+      "key": "stop_climate",
+      "label": {
+        "en": "Cancel remote start",
+        "fr": "Annuler le démarrage à distance",
+        "de": "Fernstart abbrechen",
+        "es": "Cancelar el arranque remoto"
+      },
+      "description": {
+        "en": "Stop a remote start in progress.",
+        "fr": "Arrête un démarrage à distance en cours.",
+        "de": "Beendet einen laufenden Fernstart.",
+        "es": "Detiene un arranque remoto en curso."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "vehicle",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "success",
+          "type": "boolean",
+          "label": {
+            "en": "Command succeeded",
+            "fr": "Commande réussie",
+            "de": "Befehl erfolgreich",
+            "es": "Comando correcto"
+          }
+        }
+      ]
+    },
+    {
+      "key": "flash_lights",
+      "label": {
+        "en": "Flash the lights",
+        "fr": "Faire clignoter les feux",
+        "de": "Lichter blinken lassen",
+        "es": "Parpadear las luces"
+      },
+      "description": {
+        "en": "Flash the vehicle lights to find it.",
+        "fr": "Fait clignoter les feux pour retrouver le véhicule.",
+        "de": "Lässt die Lichter blinken, um das Fahrzeug zu finden.",
+        "es": "Hace parpadear las luces para encontrar el vehículo."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "vehicle",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "success",
+          "type": "boolean",
+          "label": {
+            "en": "Command succeeded",
+            "fr": "Commande réussie",
+            "de": "Befehl erfolgreich",
+            "es": "Comando correcto"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "vehicle_status",
+      "label": {
+        "en": "Vehicle status",
+        "fr": "État du véhicule",
+        "de": "Fahrzeugstatus",
+        "es": "Estado del vehículo"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Battery, range, charging status and lock buttons.",
+        "fr": "Batterie, autonomie, état de charge et boutons de verrouillage.",
+        "de": "Akku, Reichweite, Ladestatus und Verriegelungstasten.",
+        "es": "Batería, autonomía, estado de carga y botones de cierre."
+      },
+      "icon": "battery",
+      "action_timeout_seconds": 60,
+      "settings": [
+        {
+          "key": "vehicle",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Vehicle",
+            "fr": "Véhicule",
+            "de": "Fahrzeug",
+            "es": "Vehículo"
+          }
+        }
+      ]
     }
   ]
 }
