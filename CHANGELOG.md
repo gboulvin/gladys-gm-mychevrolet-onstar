@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Added
 
 - First version of the GM (myChevrolet / OnStar) integration: one device per vehicle (battery, range, charging, plug, odometer, tire pressures, lock and remote start), cloud only.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather driver, scene trigger/action and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-gm-mychevrolet-onstar/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-gm-mychevrolet-onstar/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-gm-mychevrolet-onstar/releases/tag/v1.1.0
