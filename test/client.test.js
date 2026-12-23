@@ -82,3 +82,22 @@ test('a failed command rejects', async () => {
   });
   await assert.rejects(client.flashLights(VIN), GmApiError);
 });
+
+test('every request to GM carries a deadline', async () => {
+  const signals = [];
+  const client = createGmClient({
+    accessToken: 'secret-token',
+    sleep: async () => {},
+    fetchImpl: async (url, init) => {
+      signals.push(init.signal);
+      return signals.length === 1
+        ? json(200, {
+            commandResponse: { status: 'inProgress', url: 'https://api.gm.com/status/1' },
+          })
+        : json(200, diag([{ name: 'EV BATTERY LEVEL', value: '50' }]));
+    },
+  });
+  await client.diagnostics(VIN);
+  assert.equal(signals.length, 2);
+  for (const signal of signals) assert.ok(signal instanceof AbortSignal);
+});
