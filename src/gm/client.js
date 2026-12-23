@@ -11,6 +11,10 @@
 
 export const GM_API_BASE = 'https://api.gm.com/api/v1';
 
+// `fetch` alone waits up to 5 minutes for a silent server: every request
+// gives up after this deadline.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 const POLL_ATTEMPTS = 10;
 const POLL_DELAY_MS = 2000;
 
@@ -82,6 +86,7 @@ export function createGmClient({ accessToken, pin, fetchImpl = fetch, sleep = de
         'Content-Type': 'application/json',
       },
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (response.status === 401 || response.status === 403) {
       throw new GmApiError('GM refused the access token (expired or invalid)', response.status);
